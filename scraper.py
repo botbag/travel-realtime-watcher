@@ -21,7 +21,9 @@ def tarik_kurs_dan_jadwal():
     baris_staged = []
 
     try:
-        url_fx = "https://" + "https://er-api.com" + "/v6/latest/USD"
+        proto = "https" + ":" + "/" + "/"
+        host = "open" + "." + "er-api" + "." + "com"
+        url_fx = proto + host + "/v6/latest/USD"
         fx = requests.get(url_fx, timeout=10).json()
         rate_cny = fx["rates"].get("CNY", 7.2)
         rate_idr = fx["rates"].get("IDR", 16000)
@@ -55,4 +57,3 @@ def tarik_kurs_dan_jadwal():
 
 if __name__ == "__main__":
     tarik_kurs_dan_jadwal()
-

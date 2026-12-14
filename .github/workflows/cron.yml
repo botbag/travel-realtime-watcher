@@ -1,8 +1,5 @@
 name: Real-Time Travel Watcher 24/7
-on:
-  workflow_dispatch:
-  schedule:
-    - cron: '0 */4 * * *'
+on: [workflow_dispatch]
 
 jobs:
   run-watcher:

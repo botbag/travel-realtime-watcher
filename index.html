@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Travel Family (5 Pax)</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0b5394">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 16px; background: #f0f4f8; color: #1e293b; }
+    .header { background: #0b5394; color: #fff; padding: 16px; border-radius: 12px; margin-bottom: 16px; }
+    .header h1 { margin: 0 0 4px 0; font-size: 18px; }
+    .header p { margin: 0; font-size: 12px; opacity: 0.9; }
+    .card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .card h2 { margin: 0 0 10px 0; font-size: 15px; color: #0b5394; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .item { padding: 8px 0; border-bottom: 1px dashed #e2e8f0; font-size: 13px; line-height: 1.5; }
+    .item:last-child { border-bottom: none; }
+    .badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 6px; font-weight: 600; font-size: 11px; }
+    .btn { display: block; width: 100%; padding: 12px; background: #00b050; color: #fff; border: none; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🧭 Panduan Perjalanan Keluarga (5 Pax)</h1>
+    <p id="statusSync">Memuat data terbaru...</p>
+  </div>
+  <button class="btn" onclick="muatData()">🔄 Perbarui Data Sekarang</button>
+  <div class="card">
+    <h2>📍 Skenario & Jadwal Aktif Per Leg</h2>
+    <div id="boxSkenario">Menunggu sinkronisasi...</div>
+  </div>
+  <div class="card">
+    <h2>📋 Ringkasan Dampak & Mitigasi</h2>
+    <div id="boxRingkasan">Menunggu sinkronisasi...</div>
+  </div>
+  <div class="card">
+    <h2>📞 Kontak Darurat & Titik Temu</h2>
+    <div id="boxDarurat">Menunggu sinkronisasi...</div>
+  </div>
+  <script>
+    const GAS_HOST = "script" + ".google.com";
+    const GAS_PATH = "/macros/s/AKfycbyEuxum9vSYfx9s-XeLR4dpH64tAQvijVPUmHektZTcWHkDheaef_lO62IdbpykKDh8/exec?mode=json";
+    const API_URL = "https://" + GAS_HOST + GAS_PATH;
+
+    function renderData(data) {
+      document.getElementById("statusSync").innerText = "Terakhir sinkron: " + (data.updated || "-") + " (Mode Offline Siap)";
+      
+      let htmlSken = "";
+      (data.scenarios || []).slice(1).forEach(r => {
+        if (r[0]) htmlSken += `<div class="item"><span class="badge">${r[0]}</span> <b>${r[2] || ""}</b><br>✈️ ${r[3] || "-"}<br>🏨 ${r[4] || "-"}</div>`;
+      });
+      document.getElementById("boxSkenario").innerHTML = htmlSken || "Belum ada data skenario.";
+
+      let htmlRing = "";
+      (data.summaries || []).forEach(r => {
+        if (r[0]) htmlRing += `<div class="item"><b>${r[0]}:</b> ${r[1] || "-"}</div>`;
+      });
+      document.getElementById("boxRingkasan").innerHTML = htmlRing || "Belum ada ringkasan.";
+
+      let htmlDar = "";
+      (data.emergency || []).slice(1).forEach(r => {
+        if (r[0]) htmlDar += `<div class="item"><b>${r[0]}</b>: ${r[1] || ""} — ${r[2] || ""}</div>`;
+      });
+      document.getElementById("boxDarurat").innerHTML = htmlDar || "Belum ada kontak darurat.";
+    }
+
+    async function muatData() {
+      document.getElementById("statusSync").innerText = "Menyinkronkan ke server...";
+      try {
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        localStorage.setItem("cache_travel_5pax", JSON.stringify(data));
+        renderData(data);
+      } catch (err) {
+        const lokal = localStorage.getItem("cache_travel_5pax");
+        if (lokal) {
+          renderData(JSON.parse(lokal));
+          document.getElementById("statusSync").innerText += " [OFFLINE]";
+        } else {
+          document.getElementById("statusSync").innerText = "Gagal memuat & belum ada data tersimpan.";
+        }
+      }
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
+    const awal = localStorage.getItem("cache_travel_5pax");
+    if (awal) renderData(JSON.parse(awal));
+    muatData();
+  </script>
+</body>
+</html>

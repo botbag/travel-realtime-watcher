@@ -1,96 +1,116 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Travel Family (5 Pax)</title>
-  <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#cc0000">
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 14px; background: #f0f4f8; color: #1e293b; }
-    .banner { background: #cc0000; color: #fff; padding: 14px; border-radius: 12px; margin-bottom: 12px; font-size: 13px; line-height: 1.5; font-weight: bold; }
-    .warn { background: #fff2cc; color: #cc0000; padding: 10px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; margin-bottom: 12px; }
-    .grid-btn { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-    .btn { padding: 10px 8px; background: #00b050; color: #fff; border: none; border-radius: 8px; font-weight: bold; font-size: 12px; cursor: pointer; text-align: center; text-decoration: none; }
-    .btn-blue { background: #0b5394; }
-    .card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-    .card h2 { margin: 0 0 10px 0; font-size: 15px; color: #0b5394; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
-    .item { padding: 8px 0; border-bottom: 1px dashed #e2e8f0; font-size: 13px; line-height: 1.45; }
-    .item:last-child { border-bottom: none; }
-    .badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 6px; font-weight: 600; font-size: 11px; }
-    .ok { color: #008000; font-weight: bold; }
-    .no { color: #cc0000; font-weight: bold; }
-    .footer { text-align: center; font-size: 11px; color: #64748b; margin-top: 14px; word-break: break-all; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Travel Squad 5 Pax — Realtime Watcher</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 12px; background: #f4f6f9; color: #1f2937; }
+  .banner { background: #cc0000; color: #fff; padding: 14px; border-radius: 10px; font-weight: bold; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+  .card { background: #fff; border-radius: 10px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .card h3 { margin: 0 0 8px 0; color: #0b5394; font-size: 16px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .btn { background: #0b5394; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn-green { background: #008000; }
+  .btn-red { background: #cc0000; }
+  .box-pre { white-space: pre-wrap; font-size: 13px; line-height: 1.5; background: #f8fafc; padding: 10px; border-radius: 6px; border: 1px solid #e2e8f0; }
+  .warn { background: #fff2cc; color: #990000; padding: 8px; border-radius: 6px; font-size: 12px; font-weight: bold; margin-bottom: 8px; }
+  .footer { text-align: center; font-size: 11px; color: #4b5563; margin-top: 16px; padding: 10px; word-break: break-all; }
+</style>
 </head>
 <body>
-  <div class="banner" id="topBanner">⏳ Memuat data live dari Google Sheets...</div>
-  <div class="warn">⚠️ persiapan adalah tanggung jawab masing masing-resiko tanggung sendiri</div>
-  <div class="grid-btn">
-    <button class="btn" onclick="muatData()">🔄 Perbarui</button>
-    <a class="btn btn-blue" href="https://t.me" target="_blank">🤖 Telegram</a>
-    <button class="btn btn-blue" onclick="window.print()">🖨️ Cetak/PDF</button>
-  </div>
+  <div class="banner" id="topBanner">⏱️ Memuat Hitung Mundur & Status Skenario...</div>
+
   <div class="card">
-    <h2>📍 Skenario & Jadwal Aktif Per Leg</h2>
-    <div id="boxSkenario">Menunggu sinkronisasi...</div>
+    <h3>📱 Cara Buka Telegram untuk Peserta (5 Pax)</h3>
+    <div style="font-size:13px; line-height:1.5;">
+      1. Klik tombol hijau di bawah (atau cari <b>@myidtravelagentBot</b> TANPA garis bawah di Telegram)<br>
+      2. Tekan tombol <b>START / MULAI</b> di bagian bawah layar<br>
+      3. Ketik <b>/menu</b> untuk memunculkan semua tombol panduan
+    </div>
+    <div class="btn-row" style="margin-top:8px;">
+      <a class="btn btn-green" href="https://t.me/myidtravelagentBot" target="_blank">🤖 Buka Bot Telegram (@myidtravelagentBot)</a>
+      <a class="btn" href="https://drive.google.com" target="_blank">📂 Dokumen Siap Scan (Drive Restricted)</a>
+    </div>
   </div>
+
   <div class="card">
-    <h2>👥 Checklist Persiapan Keluarga (5 Pax)</h2>
-    <div id="boxKeluarga">Menunggu sinkronisasi...</div>
+    <h3>🧭 Itinerary Point-per-Point (Live Weather, News & Backup)</h3>
+    <div class="btn-row">
+      <button class="btn" onclick="pilihKota('PVG')">PVG (Shanghai)</button>
+      <button class="btn" onclick="pilihKota('HRB')">HRB (Harbin)</button>
+      <button class="btn" onclick="pilihKota('CAN')">CAN (Guangzhou)</button>
+      <button class="btn" onclick="pilihKota('BKK')">BKK (Bangkok)</button>
+    </div>
+    <div class="box-pre" id="boxItinerary">Memuat jadwal live dari server...</div>
   </div>
+
   <div class="card">
-    <h2>📋 Status Booking Papa (Admin Lock)</h2>
-    <div id="boxBooking">Menunggu sinkronisasi...</div>
+    <h3>🔗 Link Aplikasi Wajib & Imigrasi (Instal Sebelum Terbang!)</h3>
+    <div class="warn">⚠️ VPN tidak bisa didownload setelah tiba di Cina! Tanpa VPN = Tanpa Internet di Wi-Fi hotel. Unduh Psiphon VPN & pilih <b>Basic-Free</b> jangan yang lain!</div>
+    <div class="btn-row">
+      <a class="btn btn-red" href="https://play.google.com/store/apps/details?id=com.psiphon3.subscription" target="_blank">Psiphon VPN (Android)</a>
+      <a class="btn btn-red" href="https://apps.apple.com/app/psiphon/id1276263909" target="_blank">Psiphon VPN (iOS)</a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.eg.android.AlipayGphone" target="_blank">Alipay</a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.tencent.mm" target="_blank">WeChat</a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.autonavi.minimap" target="_blank">Amap (Peta Cina)</a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.youdao.translator" target="_blank">Youdao Translate</a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.xinlukai.metroman" target="_blank">MetroMan (MRT Cina)</a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.sdu.didi.psnger" target="_blank">Didi (Taksi Cina)</a>
+      <a class="btn btn-green" href="https://play.google.com/store/apps/details?id=com.grabtaxi.passenger" target="_blank">Grab (Bangkok)</a>
+      <a class="btn btn-green" href="https://play.google.com/store/apps/details?id=com.bkkrail.app" target="_blank">BKK Rail (MRT Thai)</a>
+    </div>
+    <div class="btn-row">
+      <a class="btn" href="https://nia.gov.cn" target="_blank">🇨🇳 NIA China (240H TWOV)</a>
+      <a class="btn" href="https://immigration.go.th" target="_blank">🇹🇭 TDAC Thailand</a>
+      <a class="btn" href="https://beacukai.go.id" target="_blank">🇮🇩 e-CD Bea Cukai RI</a>
+    </div>
   </div>
-  <div class="footer">#dibuatpapaucokdijeddahpakebegadangbuatkalian#bedilkarokembang#2026-2027</div>
+  
+  <div class="card">
+    <h3>✅ Ringkasan Progres Checklist Keluarga (5 Pax)</h3>
+    <div class="box-pre" id="boxChecklist">Memuat progres checklist keluarga...</div>
+  </div>
 
-  <script>
-    const GAS_HOST = "script" + ".google.com";
-    const GAS_PATH = "/macros/s/AKfycbyEuxum9vSYfx9s-XeLR4dpH64tAQvijVPUmHektZTcWHkDheaef_lO62IdbpykKDh8/exec?mode=json";
-    const API_URL = "https://" + GAS_HOST + GAS_PATH;
+  <div class="footer">#dibuatpapaucokdijeddahpakebegadangbuatabuka-ka-abang-dede#bedilkarokembang#2026-2027</div>
 
-    function renderData(data) {
-      document.getElementById("topBanner").innerHTML =
-        (data.countdown_top || "") + "<br>" +
-        (data.progress_keluarga ? data.progress_keluarga.teks : "") + "<br>" +
-        (data.status_kunci || "") + "<br><small style='opacity:0.9'>Terakhir sinkron: " + (data.updated || "-") + " (Offline Cache Siap)</small>";
+<script>
+  const GAS_URL = "TEMPEL_URL_WEB_APP_APPS_SCRIPT_ANDA_DISINI";
+  let dataCache = JSON.parse(localStorage.getItem("TRAVEL_5PAX_CACHE") || "null");
 
-      let htmlSken = "";
-      (data.scenarios || []).slice(1).forEach(r => {
-        if (r[0]) htmlSken += `<div class="item"><span class="badge">${r[0]}</span> <b>${r[2] || ""}</b><br>✈️ ${r[3] || "-"}<br>🏨 ${r[4] || "-"}<br><small>Dampak: ${r[6] || "-"}</small></div>`;
-      });
-      document.getElementById("boxSkenario").innerHTML = htmlSken || "Belum ada data skenario.";
-
-      let htmlKel = "", htmlBook = "";
-      (data.checklist || []).forEach(r => {
-        if (!r[2] || !r[5] || r[0] === "LEG" || r[1] === "ADVISORY") return;
-        const isOk = (r[4] === "BERES" || r[4] === "SUDAH DIPESAN");
-        const baris = `<div class="item"><span class="${isOk ? 'ok' : 'no'}">[${r[4]}]</span> <b>[${r[0]} | ${r[2]}]</b> ${r[5]}<br><small>Catatan: ${r[6] || '-'} | ⏰ ${r[9] || '-'} | Update: ${r[11] || '-'}</small></div>`;
-        if (r[4] === "BERES" || r[4] === "BELUM BERES") htmlKel += baris;
-        else htmlBook += baris;
-      });
-      document.getElementById("boxKeluarga").innerHTML = htmlKel || "Belum ada data checklist.";
-      document.getElementById("boxBooking").innerHTML = htmlBook || "Belum ada data booking.";
+  function renderData(d) {
+    if (!d) return;
+    document.getElementById("topBanner").innerHTML = d.countdown_top + "<br>" + d.status_kunci + "<br>" + (d.progress_keluarga ? d.progress_keluarga.teks : "");
+    window.itinerariesData = d.itineraries || [];
+    pilihKota("PVG");
+    if (Array.isArray(d.checklist)) {
+      const baris = d.checklist.filter(r => r[2]).map(r => "• [" + r[2] + "] " + r[4] + " — " + r[6]);
+      document.getElementById("boxChecklist").textContent = baris.join("\n") || "Belum ada data checklist.";
     }
+  }
 
-    async function muatData() {
-      try {
-        const res = await fetch(API_URL);
-        const data = await res.json();
-        localStorage.setItem("cache_travel_5pax", JSON.stringify(data));
-        renderData(data);
-      } catch (err) {
-        const lokal = localStorage.getItem("cache_travel_5pax");
-        if (lokal) renderData(JSON.parse(lokal));
-      }
-    }
+  function pilihKota(kode) {
+    const list = window.itinerariesData || [];
+    const ketemu = list.find(x => x.kota === kode);
+    document.getElementById("boxItinerary").textContent = ketemu ? ketemu.teks : "Data itinerary " + kode + " akan muncul setelah URL Web App tersambung.";
+  }
 
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
-    const awal = localStorage.getItem("cache_travel_5pax");
-    if (awal) renderData(JSON.parse(awal));
-    muatData();
-    setInterval(muatData, 30000);
-  </script>
+  async function muatDataLive() {
+    if (dataCache) renderData(dataCache);
+    if (!GAS_URL.startsWith("http")) return;
+    try {
+      const res = await fetch(GAS_URL + "?mode=json");
+      const json = await res.json();
+      localStorage.setItem("TRAVEL_5PAX_CACHE", JSON.stringify(json));
+      renderData(json);
+    } catch (e) { console.log("Mode offline aktif:", e); }
+  }
+
+  if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(() => {}); }
+  muatDataLive();
+</script>
 </body>
 </html>
+
+  </div>

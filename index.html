@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 12px; background: #f4f6f9; color: #1f2937; }
-  .banner { background: #cc0000; color: #fff; padding: 14px; border-radius: 10px; font-weight: bold; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+  .banner { background: #cc0000; color: #fff; padding: 14px; border-radius: 10px; font-weight: bold; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); line-height: 1.5; }
   .card { background: #fff; border-radius: 10px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
   .card h3 { margin: 0 0 8px 0; color: #0b5394; font-size: 16px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
   .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
@@ -25,12 +25,12 @@
   <div class="card">
     <h3>📱 Cara Buka Telegram untuk Peserta (5 Pax)</h3>
     <div style="font-size:13px; line-height:1.5;">
-      1. Klik tombol hijau di bawah (atau cari <b>@myidtravelagentBot</b> TANPA garis bawah di Telegram)<br>
+      1. Klik tombol hijau di bawah (atau cari <b>@AIYUKJALAN_BOT</b> di Telegram)<br>
       2. Tekan tombol <b>START / MULAI</b> di bagian bawah layar<br>
       3. Ketik <b>/menu</b> untuk memunculkan semua tombol panduan
     </div>
     <div class="btn-row" style="margin-top:8px;">
-      <a class="btn btn-green" href="https://t.me/myidtravelagentBot" target="_blank">🤖 Buka Bot Telegram (@myidtravelagentBot)</a>
+      <a class="btn btn-green" href="https://t.me" target="_blank">🤖 Buka Bot Telegram (@AIYUKJALAN_BOT)</a>
       <a class="btn" href="https://drive.google.com" target="_blank">📂 Dokumen Siap Scan (Drive Restricted)</a>
     </div>
   </div>
@@ -42,6 +42,7 @@
       <button class="btn" onclick="pilihKota('HRB')">HRB (Harbin)</button>
       <button class="btn" onclick="pilihKota('CAN')">CAN (Guangzhou)</button>
       <button class="btn" onclick="pilihKota('BKK')">BKK (Bangkok)</button>
+      <button class="btn" onclick="pilihKota('CGK')">CGK (Jakarta)</button>
     </div>
     <div class="box-pre" id="boxItinerary">Memuat jadwal live dari server...</div>
   </div>
@@ -69,40 +70,58 @@
   </div>
   
   <div class="card">
-    <h3>✅ Ringkasan Progres Checklist Keluarga (5 Pax)</h3>
+    <h3>✅ Ringkasan Progres Checklist & Paspor Keluarga (5 Pax)</h3>
     <div class="box-pre" id="boxChecklist">Memuat progres checklist keluarga...</div>
   </div>
 
-  <div class="footer">#dibuatpapaucokdijeddahpakebegadangbuatabuka-ka-abang-dede#bedilkarokembang#2026-2027</div>
+  <div class="footer">#dibuatpapaucokdijeddahpakebegadangbuat-abu-kaka-abang-dede#bedilkarokembang#2026-2027#</div>
 
 <script>
-  const GAS_URL = "TEMPEL_URL_WEB_APP_APPS_SCRIPT_ANDA_DISINI";
-  let dataCache = JSON.parse(localStorage.getItem("TRAVEL_5PAX_CACHE") || "null");
+  const GAS_URL = "https://google.com";
+  let dataCache = JSON.parse(localStorage.getItem("TRAVEL_5PAX_CACHE_V46") || "null");
 
   function renderData(d) {
     if (!d) return;
-    document.getElementById("topBanner").innerHTML = d.countdown_top + "<br>" + d.status_kunci + "<br>" + (d.progress_keluarga ? d.progress_keluarga.teks : "");
+    const allChk = d.checklist && d.checklist.ALL ? d.checklist.ALL : { persenKeseluruhan: 0, daftarKategori: [] };
+    const pasporInfo = d.paspor ? `Paspor Valid: ${d.paspor.jumlahValid || 0}/${d.paspor.totalPax || 5}` : "";
+    document.getElementById("topBanner").innerHTML =
+      `⏱️ ${d.countdown || ""}<br>` +
+      `🔀 Skenario Aktif: ${d.skenario_aktif || "PISAH0"} | ✅ Checklist ALL: ${allChk.persenKeseluruhan}% | 🛂 ${pasporInfo}<br>` +
+      `<span style="font-size:11px;font-weight:normal;">Update Server: ${d.waktu || "-"}</span>`;
+
     window.itinerariesData = d.itineraries || [];
     pilihKota("PVG");
-    if (Array.isArray(d.checklist)) {
-      const baris = d.checklist.filter(r => r[2]).map(r => "• [" + r[2] + "] " + r[4] + " — " + r[6]);
-      document.getElementById("boxChecklist").textContent = baris.join("\n") || "Belum ada data checklist.";
+
+    const lines = [];
+    if (Array.isArray(allChk.daftarKategori) && allChk.daftarKategori.length > 0) {
+      lines.push("PROGRES 7 KATEGORI (ALL 5 PAX):");
+      allChk.daftarKategori.forEach(k => {
+        lines.push(`• ${k.no}. ${k.kode}: ${k.persen}% (${k.done}/${k.total} item)`);
+      });
     }
+    if (d.paspor && Array.isArray(d.paspor.daftarPax)) {
+      lines.push("\nSTATUS PASPOR 5 PAX (Syarat >6 Bln s/d 14 Jul 2027):");
+      d.paspor.daftarPax.forEach(p => {
+        lines.push(`• ${p.nama}: ${p.statusTeks} (Exp: ${p.tglExpTeks})`);
+      });
+    }
+    document.getElementById("boxChecklist").textContent = lines.join("\n") || "Belum ada data checklist.";
   }
 
   function pilihKota(kode) {
     const list = window.itinerariesData || [];
     const ketemu = list.find(x => x.kota === kode);
-    document.getElementById("boxItinerary").textContent = ketemu ? ketemu.teks : "Data itinerary " + kode + " akan muncul setelah URL Web App tersambung.";
+    document.getElementById("boxItinerary").textContent = ketemu
+      ? ketemu.teks
+      : `Jadwal ${kode} belum termuat. Pastikan fungsi doGet(e) sudah diperbarui.`;
   }
 
   async function muatDataLive() {
     if (dataCache) renderData(dataCache);
-    if (!GAS_URL.startsWith("http")) return;
     try {
-      const res = await fetch(GAS_URL + "?mode=json");
+      const res = await fetch(GAS_URL);
       const json = await res.json();
-      localStorage.setItem("TRAVEL_5PAX_CACHE", JSON.stringify(json));
+      localStorage.setItem("TRAVEL_5PAX_CACHE_V46", JSON.stringify(json));
       renderData(json);
     } catch (e) { console.log("Mode offline aktif:", e); }
   }
@@ -112,5 +131,3 @@
 </script>
 </body>
 </html>
-
-  </div>

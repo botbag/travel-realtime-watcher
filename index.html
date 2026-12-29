@@ -30,8 +30,8 @@
       3. Ketik <b>/menu</b> untuk memunculkan semua tombol panduan
     </div>
     <div class="btn-row" style="margin-top:8px;">
-      <a class="btn btn-green" id="btnTg" href="#" target="_blank">🤖 Buka Bot Telegram (@AIYUKJALAN_BOT)</a>
-      <a class="btn" id="btnDrive" href="#" target="_blank">📂 Dokumen Siap Scan (Drive Restricted)</a>
+      <a class="btn btn-green" href="https://t.me" target="_blank">🤖 Buka Bot Telegram (@AIYUKJALAN_BOT)</a>
+      <a class="btn" href="https://google.com" target="_blank">📂 Dokumen Siap Scan (Drive Restricted)</a>
     </div>
   </div>
 
@@ -77,12 +77,7 @@
   <div class="footer">#dibuatpapaucokdijeddahpakebegadangbuat-abu-kaka-abang-dede#bedilkarokembang#2026-2027#</div>
 
 <script>
-  const DEPLOY_ID = "AKfycbyEuxum9vSYfx9s-XeLR4dpH64tAQvijVPUmHektZTcWHkDheaef_lO62IdbpykKDh8";
-  const GAS_URL = "https://google.com" + DEPLOY_ID + "/exec";
-
-  document.getElementById("btnTg").href = "https://t.me" + "AIYUKJALAN_BOT";
-  document.getElementById("btnDrive").href = "https://google.com" + "1tJ9f5v0uK2e7d294575955d0f2cf0374";
-
+  const GAS_URL = "https://script.google.com/macros/s/AKfycbyEuxum9vSYfx9s-XeLR4dpH64tAQvijVPUmHektZTcWHkDheaef_lO62IdbpykKDh8/exec";
   let dataCache = JSON.parse(localStorage.getItem("TRAVEL_5PAX_CACHE_V46") || "null");
 
   function renderData(d) {
@@ -128,7 +123,9 @@
       const json = await res.json();
       localStorage.setItem("TRAVEL_5PAX_CACHE_V46", JSON.stringify(json));
       renderData(json);
-    } catch (e) { console.log("Mode offline aktif:", e); }
+    } catch (e) {
+      document.getElementById("boxItinerary").textContent = "Gagal terhubung ke server: " + e.message;
+    }
   }
 
   if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(() => {}); }

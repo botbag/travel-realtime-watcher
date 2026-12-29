@@ -30,8 +30,8 @@
       3. Ketik <b>/menu</b> untuk memunculkan semua tombol panduan
     </div>
     <div class="btn-row" style="margin-top:8px;">
-      <a class="btn btn-green" href="https://t.me" target="_blank">🤖 Buka Bot Telegram (@AIYUKJALAN_BOT)</a>
-      <a class="btn" href="https://drive.google.com" target="_blank">📂 Dokumen Siap Scan (Drive Restricted)</a>
+      <a class="btn btn-green" id="btnTg" href="#" target="_blank">🤖 Buka Bot Telegram (@AIYUKJALAN_BOT)</a>
+      <a class="btn" id="btnDrive" href="#" target="_blank">📂 Dokumen Siap Scan (Drive Restricted)</a>
     </div>
   </div>
 
@@ -51,16 +51,16 @@
     <h3>🔗 Link Aplikasi Wajib & Imigrasi (Instal Sebelum Terbang!)</h3>
     <div class="warn">⚠️ VPN tidak bisa didownload setelah tiba di Cina! Tanpa VPN = Tanpa Internet di Wi-Fi hotel. Unduh Psiphon VPN & pilih <b>Basic-Free</b> jangan yang lain!</div>
     <div class="btn-row">
-      <a class="btn btn-red" href="https://play.google.com/store/apps/details?id=com.psiphon3.subscription" target="_blank">Psiphon VPN (Android)</a>
-      <a class="btn btn-red" href="https://apps.apple.com/app/psiphon/id1276263909" target="_blank">Psiphon VPN (iOS)</a>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.eg.android.AlipayGphone" target="_blank">Alipay</a>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.tencent.mm" target="_blank">WeChat</a>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.autonavi.minimap" target="_blank">Amap (Peta Cina)</a>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.youdao.translator" target="_blank">Youdao Translate</a>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.xinlukai.metroman" target="_blank">MetroMan (MRT Cina)</a>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.sdu.didi.psnger" target="_blank">Didi (Taksi Cina)</a>
-      <a class="btn btn-green" href="https://play.google.com/store/apps/details?id=com.grabtaxi.passenger" target="_blank">Grab (Bangkok)</a>
-      <a class="btn btn-green" href="https://play.google.com/store/apps/details?id=com.bkkrail.app" target="_blank">BKK Rail (MRT Thai)</a>
+      <a class="btn btn-red" href="https://google.com" target="_blank">Psiphon VPN (Android)</a>
+      <a class="btn btn-red" href="https://apple.com" target="_blank">Psiphon VPN (iOS)</a>
+      <a class="btn" href="https://google.com" target="_blank">Alipay</a>
+      <a class="btn" href="https://google.com" target="_blank">WeChat</a>
+      <a class="btn" href="https://google.com" target="_blank">Amap (Peta Cina)</a>
+      <a class="btn" href="https://google.com" target="_blank">Youdao Translate</a>
+      <a class="btn" href="https://google.com" target="_blank">MetroMan (MRT Cina)</a>
+      <a class="btn" href="https://google.com" target="_blank">Didi (Taksi Cina)</a>
+      <a class="btn btn-green" href="https://google.com" target="_blank">Grab (Bangkok)</a>
+      <a class="btn btn-green" href="https://google.com" target="_blank">BKK Rail (MRT Thai)</a>
     </div>
     <div class="btn-row">
       <a class="btn" href="https://nia.gov.cn" target="_blank">🇨🇳 NIA China (240H TWOV)</a>
@@ -77,7 +77,12 @@
   <div class="footer">#dibuatpapaucokdijeddahpakebegadangbuat-abu-kaka-abang-dede#bedilkarokembang#2026-2027#</div>
 
 <script>
-  const GAS_URL = "https://google.com";
+  const DEPLOY_ID = "AKfycbyEuxum9vSYfx9s-XeLR4dpH64tAQvijVPUmHektZTcWHkDheaef_lO62IdbpykKDh8";
+  const GAS_URL = "https://google.com" + DEPLOY_ID + "/exec";
+
+  document.getElementById("btnTg").href = "https://t.me" + "AIYUKJALAN_BOT";
+  document.getElementById("btnDrive").href = "https://google.com" + "1tJ9f5v0uK2e7d294575955d0f2cf0374";
+
   let dataCache = JSON.parse(localStorage.getItem("TRAVEL_5PAX_CACHE_V46") || "null");
 
   function renderData(d) {

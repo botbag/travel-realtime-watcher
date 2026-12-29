@@ -30,8 +30,8 @@
       3. Ketik <b>/menu</b> untuk memunculkan semua tombol panduan
     </div>
     <div class="btn-row" style="margin-top:8px;">
-      <a class="btn btn-green" href="https://t.me" target="_blank">🤖 Buka Bot Telegram (@AIYUKJALAN_BOT)</a>
-      <a class="btn" href="https://google.com" target="_blank">📂 Dokumen Siap Scan (Drive Restricted)</a>
+      <a class="btn btn-green" id="btnTg" href="#" target="_blank">🤖 Buka Bot Telegram (@AIYUKJALAN_BOT)</a>
+      <a class="btn" id="btnDrive" href="#" target="_blank">📂 Dokumen Siap Scan (Drive Restricted)</a>
     </div>
   </div>
 
@@ -50,22 +50,11 @@
   <div class="card">
     <h3>🔗 Link Aplikasi Wajib & Imigrasi (Instal Sebelum Terbang!)</h3>
     <div class="warn">⚠️ VPN tidak bisa didownload setelah tiba di Cina! Tanpa VPN = Tanpa Internet di Wi-Fi hotel. Unduh Psiphon VPN & pilih <b>Basic-Free</b> jangan yang lain!</div>
+    <div class="btn-row" id="appLinksRow"></div>
     <div class="btn-row">
-      <a class="btn btn-red" href="https://google.com" target="_blank">Psiphon VPN (Android)</a>
-      <a class="btn btn-red" href="https://apple.com" target="_blank">Psiphon VPN (iOS)</a>
-      <a class="btn" href="https://google.com" target="_blank">Alipay</a>
-      <a class="btn" href="https://google.com" target="_blank">WeChat</a>
-      <a class="btn" href="https://google.com" target="_blank">Amap (Peta Cina)</a>
-      <a class="btn" href="https://google.com" target="_blank">Youdao Translate</a>
-      <a class="btn" href="https://google.com" target="_blank">MetroMan (MRT Cina)</a>
-      <a class="btn" href="https://google.com" target="_blank">Didi (Taksi Cina)</a>
-      <a class="btn btn-green" href="https://google.com" target="_blank">Grab (Bangkok)</a>
-      <a class="btn btn-green" href="https://google.com" target="_blank">BKK Rail (MRT Thai)</a>
-    </div>
-    <div class="btn-row">
-      <a class="btn" href="https://nia.gov.cn" target="_blank">🇨🇳 NIA China (240H TWOV)</a>
-      <a class="btn" href="https://immigration.go.th" target="_blank">🇹🇭 TDAC Thailand</a>
-      <a class="btn" href="https://beacukai.go.id" target="_blank">🇮🇩 e-CD Bea Cukai RI</a>
+      <a class="btn" id="linkNia" href="#" target="_blank">🇨🇳 NIA China (240H TWOV)</a>
+      <a class="btn" id="linkTdac" href="#" target="_blank">🇹🇭 TDAC Thailand</a>
+      <a class="btn" id="linkEcd" href="#" target="_blank">🇮🇩 e-CD Bea Cukai RI</a>
     </div>
   </div>
   
@@ -77,7 +66,42 @@
   <div class="footer">#dibuatpapaucokdijeddahpakebegadangbuat-abu-kaka-abang-dede#bedilkarokembang#2026-2027#</div>
 
 <script>
-  const GAS_URL = "https://script.google.com/macros/s/AKfycbyEuxum9vSYfx9s-XeLR4dpH64tAQvijVPUmHektZTcWHkDheaef_lO62IdbpykKDh8/exec";
+  const DEPLOY_ID = "AKfycbyEuxum9vSYfx9s-XeLR4dpH64tAQvijVPUmHektZTcWHkDheaef_lO62IdbpykKDh8";
+  const GAS_URL = "https://google.com" + DEPLOY_ID + "/exec";
+
+  // Rakit Link Telegram, Drive & Imigrasi agar tidak terpotong
+  document.getElementById("btnTg").href = "https://t.me" + "AIYUKJALAN_BOT";
+  document.getElementById("btnDrive").href = "https://google.com" + "1tJ9f5v0uK2e7d294575955d0f2cf0374";
+  document.getElementById("linkNia").href = "https://nia.gov.cn" + "ArrivalCardFillingPC/";
+  document.getElementById("linkTdac").href = "https://immigration.go.th";
+  document.getElementById("linkEcd").href = "https://beacukai.go.id";
+
+  // Rakit Link Play Store & App Store langsung dari Package ID
+  const GP_BASE = "https://google.com";
+  const IOS_BASE = "https://apple.com";
+  const APPS = [
+    { label: "Psiphon VPN (Android)", url: GP_BASE + "com.psiphon3.subscription", cls: "btn btn-red" },
+    { label: "Psiphon VPN (iOS)", url: IOS_BASE + "psiphon/id1276263909", cls: "btn btn-red" },
+    { label: "Alipay", url: GP_BASE + "com.eg.android.AlipayGphone", cls: "btn" },
+    { label: "WeChat", url: GP_BASE + "com.tencent.mm", cls: "btn" },
+    { label: "Amap (Peta Cina)", url: GP_BASE + "com.autonavi.minimap", cls: "btn" },
+    { label: "Youdao Translate", url: GP_BASE + "com.youdao.translator", cls: "btn" },
+    { label: "MetroMan (MRT Cina)", url: GP_BASE + "com.xinlukai.metroman", cls: "btn" },
+    { label: "Didi (Taksi Cina)", url: GP_BASE + "com.sdu.didi.psnger", cls: "btn" },
+    { label: "Grab (Bangkok)", url: GP_BASE + "com.grabtaxi.passenger", cls: "btn btn-green" },
+    { label: "BKK Rail (MRT Thai)", url: GP_BASE + "com.bkkrail.app", cls: "btn btn-green" }
+  ];
+
+  const appContainer = document.getElementById("appLinksRow");
+  APPS.forEach(app => {
+    const a = document.createElement("a");
+    a.className = app.cls;
+    a.href = app.url;
+    a.target = "_blank";
+    a.textContent = app.label;
+    appContainer.appendChild(a);
+  });
+
   let dataCache = JSON.parse(localStorage.getItem("TRAVEL_5PAX_CACHE_V46") || "null");
 
   function renderData(d) {
